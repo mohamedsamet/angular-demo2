@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  angular-demo2:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "4200:4200"
+    restart: always
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - angular-demo
+
+networks:
+  angular-demo:
+    driver: bridge
